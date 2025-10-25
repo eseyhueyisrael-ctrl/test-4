@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>WeatherScape — Cinematic City Weather</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background image (swapped by JS) -->
+  <div id="bg" aria-hidden="true"></div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">WS</div>
+      <div class="brand-text">
+        <h1>WeatherScape</h1>
+        <p class="tag">Cinematic weather — demo mode</p>
+      </div>
+    </div>
+
+    <nav class="quick-actions" aria-label="Quick cities">
+      <button class="small-btn" data-city="Bahamas">Bahamas</button>
+      <button class="small-btn" data-city="Edmonton">Edmonton</button>
+      <button class="small-btn" data-city="Jerusalem">Jerusalem</button>
+      <button class="small-btn" data-city="New York">New York</button>
+    </nav>
+  </header>
+
+  <main class="wrap" id="app">
+    <section class="intro glass-card">
+      <h2 class="headline">Click a place to view cinematic weather</h2>
+      <p class="sub">Real scenes + futuristic glass UI. Demo data shows current temp and a five-day forecast.</p>
+    </section>
+
+    <section class="grid" role="list" id="cards">
+      <!-- Cards are rendered by JS -->
+    </section>
+
+    <section id="detail" class="detail-panel" hidden>
+      <button id="backBtn" class="btn-back" aria-label="Back to list">← Back</button>
+
+      <div class="detail-inner glass-card">
+        <div class="detail-left">
+          <div class="location">
+            <div class="loc-name" id="detailName">—</div>
+            <div class="loc-sub" id="detailType">—</div>
+          </div>
+
+          <div class="big-temp" id="detailTemp">--°C</div>
+          <div class="detail-meta">
+            <span class="pill" id="detailFeels">Feels: —</span>
+            <span class="pill" id="detailHumidity">Humidity: —</span>
+            <span class="pill" id="detailWind">Wind: —</span>
+          </div>
+
+          <p class="detail-summary" id="detailSummary">—</p>
+        </div>
+
+        <div class="detail-right">
+          <h4>5-day forecast</h4>
+          <div class="forecast-row" id="detailForecast">
+            <!-- forecast tiles -->
+          </div>
+          <div class="detail-note">Images: Unsplash (hotlinked). This is demo data you can edit in <code>script.js</code>.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-foot glass-card">
+      <div>WeatherScape — Demo • 2025</div>
+      <div class="credits small">Tap or use the quick buttons at top — click a card to view full landscape & forecast.</div>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
